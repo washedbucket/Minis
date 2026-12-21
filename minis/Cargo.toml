@@ -1,0 +1,15 @@
+[package]
+name = "minis"
+description = "MiniS, the Cascade sandbox platform: layered images, Linux namespaces and cgroup limits like Docker, desired state, restarts, health checks and replicas like Kubernetes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+minis-docker = { path = "../docker" }
+minis-kube = { path = "../k8s" }
+extras.workspace = true
+serde.workspace = true
+serde_json.workspace = true

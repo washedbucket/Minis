@@ -1,0 +1,35 @@
+{
+  "id": "dev.cascade.minis",
+  "name": "MiniS",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "web": ".",
+  "bundle": {
+    "mainBinaryName": "minis-gui"
+  },
+  "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'",
+  "window": {
+    "title": "MiniS",
+    "width": 1240,
+    "height": 820,
+    "min_width": 720,
+    "min_height": 480,
+    "decorations": false
+  },
+  "capabilities": [
+    {
+      "identifier": "default",
+      "windows": [
+        "main"
+      ],
+      "permissions": [
+        "core:default",
+        "core:window:allow-start-dragging",
+        "core:window:allow-minimize",
+        "core:window:allow-toggle-maximize",
+        "core:window:allow-close",
+        "core:window:allow-is-maximized"
+      ]
+    }
+  ]
+}

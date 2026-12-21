@@ -1,0 +1,32 @@
+/* The look of Cascade's main window for the small apps: soft bordered surfaces, 14 px panels, pill controls, quiet
+   headings in sentence case and the accent that follows the system's light or dark setting. It loads after the app's own
+   style.css and only changes the variables and the shapes. */
+
+:root{--panel:#101011;--line:rgba(255,255,255,.09);--hover:rgba(255,255,255,.07);--soft:rgba(255,255,255,.04);--radius:14px;--pill:999px}
+@media (prefers-color-scheme:light){
+  :root{--bg:#fff;--text:#111;--text-2:#3b3b3b;--text-3:#767676;--panel:#f6f6f7;--line:rgba(0,0,0,.09);--hover:rgba(0,0,0,.06);--soft:rgba(0,0,0,.035);--accent:#111;--accent-soft:rgba(0,0,0,.08);--green:#1f7a4a;--red:#b83c3c;--amber:#9a6412;--code-bg:#f1f1f2}
+}
+html,body{background:var(--bg)}
+body{padding:8px;font-size:13px}
+#page,#app{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);min-height:calc(100vh - 16px);box-shadow:0 1px 0 var(--soft) inset}
+#page{max-width:1280px;padding:22px 28px 40px}
+.winbar,[data-window-bar]{background:transparent;border:0}
+h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.sec{font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--text-2);margin:24px 0 10px}
+.btn,button.btn{border:1px solid var(--line);border-radius:var(--pill);background:var(--soft);padding:0 14px;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.primary:hover:not(:disabled){background:var(--accent);opacity:.88}
+.input,input[type=text],input[type=search],select,textarea{border:1px solid var(--line);border-radius:12px;background:var(--soft);transition:border-color .15s,background .15s}
+.input:focus,select:focus,textarea:focus{border-color:var(--text-3);background:transparent}
+.card,.stack,.notice,.col,.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.notice{box-shadow:none}
+.chip,.tags span,.tag{border-radius:var(--pill)}
+.chip{background:var(--soft);border-color:var(--line)}
+.cmd{background:var(--soft)}
+.file,.row{border-color:var(--line)}
+.row:hover,.row.on,.br:hover,.br.on,.file:hover{background:var(--hover)}
+.node{fill:var(--soft);stroke:var(--line)}
+.led.running{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 8%,transparent)}}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}

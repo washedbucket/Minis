@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "docker",
+    "k8s",
+    "minis",
+    "app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+repository = "https://github.com/washedbucket/Minis"
+
+[workspace.dependencies]
+serde = { package = "marshl", path = "../Libs/crates/marshl", features = ["derive"] }
+serde_json = { package = "marshl-json", path = "../Libs/crates/marshl-json" }
+extras = { path = "../Libs/crates/extras", version = "0.1.0" }
+netwrd = { path = "../Netwrd/net", version = "0.1.0" }
+tokio = { package = "awsync", path = "../Libs/crates/awsync" }
+
+[profile.release]
+# No debug info, debug assertions or overflow checks: the release defaults.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.release-fast]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

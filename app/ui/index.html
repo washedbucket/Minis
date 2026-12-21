@@ -1,0 +1,67 @@
+<!doctype html>
+<!--
+The static layout of the window. Nothing in it is replaced while the page refreshes except the dynamic areas, so
+text typed into the manifest box, the pull box or the run form is never lost.
+
+Areas:
+
+- header with "Forget finished" and "Refresh";
+- `#notice`: the "MiniS needs Linux" or "minis is not installed" state, or the error `minis` returned;
+- `#chips`: runtime, running, containers, images and stacks counts;
+- `#containers`: cards, `#stacks`: one box per stack with its service graph;
+- left column: manifest box with Preview and Apply, and `#preview-out` for the graph of the preview;
+- right column: image pull box with the image list, and the "Run once" form (image, memory, command, folder
+  mounted at `/work`, host network, writable folder) with `#run-out` for the result.
+
+It loads only `style.css` and `app.js`, with no frameworks and no network resources.
+-->
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<header class="winbar" data-window-bar><span data-tauri-drag-region>MiniS</span></header>
+<main id="page">
+  <header class="top">
+    <div>
+      <h1>MiniS</h1>
+      <p class="sub">Containers on MiniS, Cascade's own runtime: Docker images, Kubernetes manifests, limits and restarts, on this computer.</p>
+    </div>
+    <div class="actions"><button class="btn" id="prune">Forget finished</button><button class="btn" id="refresh">Refresh</button></div>
+  </header>
+  <section id="notice" class="notice" hidden></section>
+  <div id="chips" class="chips"></div>
+  <p id="busy" class="hint" hidden></p>
+  <div class="sec">Containers</div>
+  <div id="containers"></div>
+  <div id="stacks-head" class="sec" hidden>Stacks</div>
+  <div id="stacks"></div>
+  <div class="two">
+    <div>
+      <div class="sec">Apply a manifest</div>
+      <textarea id="manifest" class="input code" rows="10" spellcheck="false" placeholder="Kubernetes YAML (Pod, Deployment, Job...) or a MiniS stack in JSON"></textarea>
+      <div class="row"><button class="btn" id="preview">Preview</button><button class="btn primary" id="apply">Apply</button></div>
+      <div id="preview-out"></div>
+    </div>
+    <div>
+      <div class="sec">Images</div>
+      <div class="row"><input id="pull" class="input" placeholder="alpine:3.20, nginx, ghcr.io/org/app:v1" spellcheck="false"><button class="btn" id="pull-go">Pull</button></div>
+      <div id="images"></div>
+      <div class="sec">Run once</div>
+      <div class="row"><input id="run-image" class="input" placeholder="image" spellcheck="false"><input id="run-memory" class="input narrow" type="number" min="16" value="256" title="Memory in MB"></div>
+      <input id="run-command" class="input" placeholder="command, e.g. echo hello" spellcheck="false">
+      <input id="run-folder" class="input" placeholder="folder to mount at /work (optional)" spellcheck="false">
+      <div class="row"><label class="check"><input type="checkbox" id="run-network">host network</label><label class="check"><input type="checkbox" id="run-writable">writable folder</label><button class="btn" id="run-go">Run</button></div>
+      <pre id="run-out" class="log" hidden></pre>
+    </div>
+  </div>
+</main>
+<script src="winctl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

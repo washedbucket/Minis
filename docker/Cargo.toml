@@ -1,0 +1,15 @@
+[package]
+name = "minis-docker"
+description = "image, spec, state, cgroup, linux"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+extras.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+netwrd.workspace = true
+tokio.workspace = true

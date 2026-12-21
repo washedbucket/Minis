@@ -1,0 +1,23 @@
+# Package `minis-app`, binary `minis-gui`, license BSD-3-Clause. It depends on the `minis` library (which brings
+# the image, spec, state and Kubernetes manifest code), on LwLaF for the window, and on `extras` (sha256 for layer
+# digests) and the `serde` and `serde_json` aliases of the workspace. No crates.io crates.
+
+[package]
+name = "minis-app"
+description = "MiniS as a desktop app: containers, stacks, images and manifests in one window"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[[bin]]
+name = "minis-gui"
+path = "src/main.rs"
+
+[dependencies]
+minis = { path = "../minis" }
+lwlaf = { path = "../../LwLaF/lwlaf" }
+extras.workspace = true
+serde.workspace = true
+serde_json.workspace = true

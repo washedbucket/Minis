@@ -1,0 +1,13 @@
+[package]
+name = "minis-kube"
+description = "The kube and supervisor part of minis, split out so it builds on its own"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license = "BSD-3-Clause"
+
+[dependencies]
+extras.workspace = true
+serde_json.workspace = true
+minis-docker = { path = "../docker" }
